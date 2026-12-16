@@ -167,12 +167,12 @@ Base.size(m::HealpixMap{T,O,AA}) where {T,O,AA} = (m.resolution.numOfPixels,)
 Base.parent(m::HealpixMap) = m.pixels
 Base.IndexStyle(::Type{<:HealpixMap{T,O,AA}}) where {T,O,AA} = IndexLinear()
 
-function getindex(m::HealpixMap{T,O,AA}, i::Integer) where {T,O,AA}
-    1 ≤ i ≤ m.resolution.numOfPixels || throw(BoundsError(m, i))
+Base.@propagate_inbounds function getindex(m::HealpixMap{T,O,AA}, i::Integer) where {T,O,AA}
+    @boundscheck checkbounds(m, i)
     m.pixels[i]
 end
 
-function setindex!(m::HealpixMap{T,O,AA}, val, i::Integer) where {T,O,AA}
-    1 ≤ i ≤ m.resolution.numOfPixels || throw(BoundsError(m, i))
+Base.@propagate_inbounds function setindex!(m::HealpixMap{T,O,AA}, val, i::Integer) where {T,O,AA}
+    @boundscheck checkbounds(m, i)
     m.pixels[i] = val
 end

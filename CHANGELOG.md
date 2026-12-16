@@ -1,5 +1,7 @@
 # HEAD
 
+- `HealpixMap` indexing honors `@inbounds`, so broadcasting into or out of a map is up to 4× faster
+
 # Version 4.3.0
 
 - - Clarify that Healpix.jl has been licensed under the GNU GPL, version 2 or (at the user’s option) any later version, since version 2.3.0 [#146](https://github.com/JuliaAstro/Healpix.jl/pull/146)
